@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#000000"/>
+  <!-- Anillo base -->
+  <circle cx="200" cy="200" r="140" fill="none" stroke="#1a1a1a" stroke-width="52"/>
+  <!-- Masa roja: el arco que identifica al símbolo -->
+  <circle cx="200" cy="200" r="140" fill="none" stroke="#e10600" stroke-width="52"
+          stroke-linecap="round" stroke-dasharray="430 450" stroke-dashoffset="120"/>
+  <!-- Barrido blanco superior -->
+  <circle cx="200" cy="200" r="140" fill="none" stroke="#ffffff" stroke-width="30"
+          stroke-linecap="round" stroke-dasharray="150 730" stroke-dashoffset="-40" opacity="0.85"/>
+  <!-- Cerdas del pincel -->
+  <circle cx="200" cy="200" r="163" fill="none" stroke="#cccccc" stroke-width="3"
+          stroke-dasharray="60 18 8 26 120 40" opacity="0.55"/>
+  <circle cx="200" cy="200" r="120" fill="none" stroke="#ff2a1f" stroke-width="3"
+          stroke-dasharray="90 30 12 44" opacity="0.6"/>
+</svg>
