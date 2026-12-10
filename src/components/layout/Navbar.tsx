@@ -20,8 +20,9 @@ const links: NavLink[] = [
   { label: "Inicio", href: "/#inicio", section: "inicio" },
   { label: "Servicios", href: "/#servicios", section: "servicios" },
   { label: "Proyectos", href: "/#proyectos", section: "proyectos" },
+  { label: "Proceso", href: "/#proceso", section: "proceso" },
   { label: "Equipo", href: "/#equipo", section: "equipo" },
-  { label: "Blog", href: "/blog" },
+  { label: "Contacto", href: "/#contacto", section: "contacto" },
 ];
 
 export function Navbar() {
@@ -112,10 +113,10 @@ export function Navbar() {
 
         <div className="flex items-center gap-3">
           <Link
-            href="/#contacto"
+            href="/cotizar"
             className="hidden border border-hx-red/70 px-6 py-2.5 text-[0.68rem] font-bold tracking-[0.18em] text-white uppercase transition-colors duration-300 hover:bg-hx-red sm:inline-block"
           >
-            Contacto
+            Cotizar
           </Link>
 
           <button
@@ -151,7 +152,7 @@ export function Navbar() {
             className="fixed inset-0 -z-10 bg-black/97 backdrop-blur-xl lg:hidden"
           >
             <ul className="hx-container flex h-full flex-col justify-center gap-2">
-              {[...links, { label: "Contacto", href: "/#contacto" }].map((link, index) => (
+              {[...links, { label: "Cotizar", href: "/cotizar" }].map((link, index) => (
                 <motion.li
                   key={link.href}
                   initial={{ opacity: 0, y: 18 }}

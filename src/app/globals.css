@@ -208,3 +208,14 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* ============================================================
+   SÍMBOLO OFICIAL
+   ============================================================ */
+@keyframes hx-orb-spin { to { transform: rotate(360deg); } }
+@keyframes hx-orb-breathe { 0%,100% { opacity: .55; transform: scale(.95); } 50% { opacity: 1; transform: scale(1.06); } }
+.hx-orb-spin { animation: hx-orb-spin 60s linear infinite; }
+.hx-orb-halo { animation: hx-orb-breathe 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hx-orb-spin, .hx-orb-halo { animation: none; }
+}

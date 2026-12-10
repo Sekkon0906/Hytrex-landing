@@ -12,12 +12,12 @@ export function Services() {
         <SectionHeading
           eyebrow="Servicios"
           align="center"
-          title="Soluciones digitales de extremo a extremo."
+          title="Si se puede programar, lo construimos."
         />
 
         <RevealGroup
           step={0.08}
-          className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
+          className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
         >
           {services.map((service) => (
             <RevealItem key={service.slug} className="h-full">
@@ -67,8 +67,8 @@ export function Services() {
         </RevealGroup>
 
         <Reveal delay={0.2} className="mt-14 flex justify-center">
-          <Button href="/#contacto" variant="outline" arrow>
-            Ver todos los servicios
+          <Button href="/cotizar" arrow>
+            Cotiza tu proyecto
           </Button>
         </Reveal>
       </div>

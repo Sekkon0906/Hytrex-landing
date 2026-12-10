@@ -75,9 +75,9 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.5, ease: EASE.out }}
             className="mt-7 max-w-xl text-sm leading-relaxed text-hx-300 sm:text-base"
           >
-            Transformamos ideas en soluciones tecnológicas de alto impacto.
-            Diseñamos, desarrollamos y escalamos productos digitales que impulsan
-            negocios y mejoran vidas.
+            Desarrollo de software a la medida: sitios web, plataformas, apps
+            móviles, inteligencia artificial y sistemas para tu negocio. Lo
+            diseñamos, lo construimos y lo mantenemos.
           </motion.p>
 
           <motion.div
@@ -86,8 +86,8 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.64, ease: EASE.out }}
             className="mt-10 flex flex-wrap items-center gap-4"
           >
-            <Button href="/#nosotros" arrow>
-              Conoce más
+            <Button href="/cotizar" arrow>
+              Cotiza tu proyecto
             </Button>
             <Button href="/#proyectos" variant="ghost" arrow>
               Ver proyectos

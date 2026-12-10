@@ -1,7 +1,8 @@
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { About } from "@/components/sections/About";
-import { CTA } from "@/components/sections/CTA";
+import { Contact } from "@/components/sections/Contact";
+import { Process } from "@/components/sections/Process";
 import { Hero } from "@/components/sections/Hero";
 import { Principles } from "@/components/sections/Principles";
 import { Projects } from "@/components/sections/Projects";
@@ -17,9 +18,10 @@ export default function HomePage() {
         <Principles />
         <About />
         <Services />
-        <Team />
         <Projects />
-        <CTA />
+        <Process />
+        <Team />
+        <Contact />
       </main>
       <Footer />
     </>

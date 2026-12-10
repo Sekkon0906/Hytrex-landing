@@ -49,7 +49,7 @@ export function Team() {
 
         <RevealGroup
           step={0.1}
-          className="mt-20 grid grid-cols-2 gap-x-4 gap-y-14 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-2"
+          className="mt-20 mx-auto grid max-w-4xl grid-cols-1 gap-x-6 gap-y-14 min-[420px]:grid-cols-2 sm:grid-cols-3"
         >
           {team.map((member) => (
             <RevealItem key={member.id} className="h-full">
