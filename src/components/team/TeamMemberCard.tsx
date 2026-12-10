@@ -93,7 +93,9 @@ export function TeamMemberCard({ member }: TeamMemberCardProps) {
 
       {/* --- Figura de medio cuerpo ----------------------------------- */}
       <span className="relative block aspect-[3/4] w-full overflow-hidden">
-        <MemberFigure media={member.media} name={member.name} active={active} />
+        <span className={cn("block h-full w-full", member.vacant && "opacity-25 grayscale")}>
+          <MemberFigure media={member.media} name={member.name} active={active} />
+        </span>
 
         {/* Sombra en el suelo: crece con el paso al frente. */}
         <span
@@ -119,6 +121,9 @@ export function TeamMemberCard({ member }: TeamMemberCardProps) {
           )}
         >
           {member.name}
+        </span>
+        <span className="mt-1.5 block text-[0.6rem] tracking-[0.16em] text-hx-400 uppercase">
+          {member.role}
         </span>
 
         {/* Subrayado que se abre desde el centro. */}

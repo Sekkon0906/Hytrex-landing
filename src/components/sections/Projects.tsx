@@ -1,78 +1,97 @@
-import { Button } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+"use client";
 
-/**
- * Proyectos que generan impacto.
- *
- * Los logotipos de los clientes quedan PENDIENTES a propósito: hay que
- * solicitarlos y confirmar que se pueden usar. Mientras tanto se reservan
- * las seis casillas con su marco definitivo, de modo que sustituirlos sea
- * sólo cambiar el contenido de cada celda.
- */
-const CLIENT_SLOTS = 6;
+import { AnimatePresence, motion } from "motion/react";
+import { useState } from "react";
+
+import { Button } from "@/components/ui/Button";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { projectCategories, projects, type ProjectCategory } from "@/data/projects";
+import { cn } from "@/lib/cn";
+import { EASE } from "@/lib/motion";
+
+type Filter = "Todos" | ProjectCategory;
 
 export function Projects() {
+  const [filter, setFilter] = useState<Filter>("Todos");
+  const visible = projects.filter((p) => filter === "Todos" || p.category === filter);
+
   return (
     <section id="proyectos" className="relative border-t border-white/6 py-24">
-      <div className="hx-container grid items-center gap-16 lg:grid-cols-[0.95fr_1.05fr]">
-        <div>
-          <SectionHeading
-            eyebrow="Proyectos que generan impacto"
-            title={
-              <>
-                Ideas que se convierten
-                <br />
-                en <span className="text-hx-red">resultados reales.</span>
-              </>
-            }
-            subtitle="Hemos trabajado con startups, empresas y organizaciones de diferentes industrias para construir productos que marcan la diferencia."
-          />
+      <div className="hx-container">
+        <SectionHeading
+          eyebrow="Proyectos"
+          title={
+            <>
+              Ideas que se convierten en <span className="text-hx-red">resultados reales.</span>
+            </>
+          }
+          subtitle="Eventos, salud, café, educación, retail, entretenimiento. Distintas industrias, el mismo rigor técnico."
+        />
 
-          <Reveal delay={0.2} className="mt-10">
-            <Button href="/equipo/juan-medina" variant="outline" arrow>
-              Ver proyectos
-            </Button>
-          </Reveal>
+        <div role="tablist" aria-label="Filtrar proyectos" className="mt-12 flex flex-wrap gap-2">
+          {(["Todos", ...projectCategories] as Filter[]).map((f) => (
+            <button
+              key={f}
+              type="button"
+              role="tab"
+              aria-selected={filter === f}
+              onClick={() => setFilter(f)}
+              className={cn(
+                "border px-4 py-2 text-[0.65rem] font-semibold tracking-[0.16em] uppercase transition-colors duration-300",
+                filter === f
+                  ? "border-hx-red bg-hx-red text-white"
+                  : "border-white/12 text-hx-300 hover:border-white/40 hover:text-white",
+              )}
+            >
+              {f}
+            </button>
+          ))}
         </div>
 
-        {/* Retícula de clientes — a la espera de los logotipos */}
-        <Reveal delay={0.12}>
-          <div>
-            <ul className="grid grid-cols-2 gap-px overflow-hidden border border-white/8 bg-white/8 sm:grid-cols-3">
-              {Array.from({ length: CLIENT_SLOTS }).map((_, index) => (
-                <li
-                  key={index}
-                  className="group flex aspect-[16/9] items-center justify-center bg-hx-900 transition-colors duration-500 hover:bg-hx-800"
-                >
-                  <span className="flex flex-col items-center gap-2 opacity-40 transition-opacity duration-500 group-hover:opacity-70">
-                    {/* Marco vacío: mantiene la composición hasta tener el logo. */}
-                    <svg
-                      viewBox="0 0 40 40"
-                      aria-hidden
-                      className="h-7 w-7 text-hx-400"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.2"
-                    >
-                      <rect x="4" y="4" width="32" height="32" strokeDasharray="4 4" />
-                      <path d="M14 22.5 18.5 18l4 4 3.5-3 4 4.5" strokeLinecap="round" />
-                      <circle cx="15.5" cy="14.5" r="2" />
-                    </svg>
-                    <span className="text-[0.55rem] tracking-[0.2em] text-hx-400 uppercase">
-                      Logo pendiente
+        <motion.ul layout className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout">
+            {visible.map((p) => (
+              <motion.li
+                key={p.slug}
+                layout
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.4, ease: EASE.out }}
+                className={cn(
+                  "group hx-card relative flex flex-col overflow-hidden p-7 transition-colors duration-500 hover:border-hx-red/45",
+                  p.featured && "sm:col-span-2 lg:col-span-2",
+                )}
+              >
+                <span className="flex items-center justify-between text-[0.6rem] font-semibold tracking-[0.2em] uppercase">
+                  <span className="text-hx-red">{p.category}</span>
+                  <span className="text-hx-400">{p.sector}</span>
+                </span>
+                <h3 className={cn("mt-5 font-bold text-white", p.featured ? "text-2xl" : "text-lg")}>
+                  {p.name}
+                </h3>
+                <p className="mt-3 flex-1 text-[0.82rem] leading-relaxed text-hx-300">{p.summary}</p>
+                <span className="mt-6 flex flex-wrap gap-1.5">
+                  {p.stack.map((t) => (
+                    <span key={t} className="border border-white/10 px-2 py-1 text-[0.58rem] tracking-wider text-hx-300 uppercase">
+                      {t}
                     </span>
-                  </span>
-                </li>
-              ))}
-            </ul>
+                  ))}
+                </span>
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-hx-red transition-transform duration-500 ease-[var(--ease-hx-out)] group-hover:scale-x-100"
+                />
+              </motion.li>
+            ))}
+          </AnimatePresence>
+        </motion.ul>
 
-            <p className="mt-4 text-[0.7rem] leading-relaxed text-hx-400">
-              Los logotipos de clientes se incorporarán una vez confirmemos con
-              cada empresa la autorización para usar su marca.
-            </p>
-          </div>
-        </Reveal>
+        <div className="mt-12 flex justify-center">
+          <Button href="/cotizar" variant="outline" arrow>
+            Quiero un proyecto así
+          </Button>
+        </div>
       </div>
     </section>
   );

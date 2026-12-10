@@ -41,40 +41,31 @@ export interface TeamMember {
   href?: string;
   /** Destaca al integrante con foco propio dentro de la fila. */
   featured?: boolean;
+  /** Hueco reservado para un integrante que aún no se ha incorporado. */
+  vacant?: boolean;
   media: MemberMedia;
 }
 
 export const team: TeamMember[] = [
   {
-    id: "julian-r",
-    name: "Julián R.",
-    role: "Full Stack Engineer",
-    media: {},
-  },
-  {
-    id: "maria-p",
-    name: "María P.",
-    role: "UX/UI Designer",
-    media: {},
-  },
-  {
     id: "juan-medina",
-    name: "Juan M.",
-    role: "Founder & CEO",
+    name: "Juan Medina",
+    role: "Cofundador · Ingeniería de software",
     href: "/equipo/juan-medina",
     featured: true,
     media: {},
   },
   {
-    id: "carlos-v",
-    name: "Carlos V.",
-    role: "DevOps Engineer",
+    id: "juan-bonilla",
+    name: "Juan Bonilla",
+    role: "Cofundador · Ingeniería de software",
     media: {},
   },
   {
-    id: "laura-g",
-    name: "Laura G.",
-    role: "QA Engineer",
+    id: "proximamente",
+    name: "Próximamente",
+    role: "Nuevo integrante",
+    vacant: true,
     media: {},
   },
 ];

@@ -2,47 +2,73 @@ export interface Service {
   slug: string;
   title: string;
   description: string;
-  icon: "layers" | "pen" | "automation" | "cloud" | "rocket";
+  icon: import("@/components/ui/BrandIcon").BrandIconName;
   /** Se muestran al desplegar la tarjeta. */
   capabilities: string[];
 }
 
 export const services: Service[] = [
   {
-    slug: "desarrollo-de-software",
-    title: "Desarrollo de Software",
-    description:
-      "Aplicaciones web y móviles a la medida con tecnologías modernas y escalables.",
-    icon: "layers",
-    capabilities: ["Web apps", "Apps móviles", "APIs y microservicios", "Integraciones"],
+    slug: "landings-y-sitios-web",
+    title: "Landings y sitios web",
+    description: "Sitios rápidos, optimizados para SEO y pensados para convertir visitas en clientes.",
+    icon: "pen",
+    capabilities: ["Landing pages", "Sitios corporativos", "Portafolios", "SEO técnico"],
   },
   {
-    slug: "diseno-ui-ux",
-    title: "Diseño UI/UX",
-    description:
-      "Experiencias digitales intuitivas, atractivas y centradas en el usuario.",
-    icon: "pen",
-    capabilities: ["Investigación", "Design systems", "Prototipado", "Accesibilidad"],
+    slug: "plataformas-saas",
+    title: "Plataformas y SaaS",
+    description: "Productos web completos: usuarios, roles, pagos, paneles y marca blanca.",
+    icon: "layers",
+    capabilities: ["Web apps", "Multi-tenant", "Pasarelas de pago", "Paneles admin"],
+  },
+  {
+    slug: "sistemas-de-negocio",
+    title: "Sistemas de negocio",
+    description: "Software a la medida para operar: punto de venta, inventario, citas y trazabilidad.",
+    icon: "execution",
+    capabilities: ["POS", "Inventario", "Agendamiento", "Trazabilidad"],
+  },
+  {
+    slug: "apps-moviles",
+    title: "Apps móviles",
+    description: "Aplicaciones iOS y Android con una sola base de código y experiencia nativa.",
+    icon: "rocket",
+    capabilities: ["React Native / Expo", "Notificaciones", "Modo offline", "Publicación en tiendas"],
+  },
+  {
+    slug: "ia-y-agentes",
+    title: "Inteligencia artificial",
+    description: "Asistentes y agentes que ejecutan acciones reales, entienden voz y consultan tus datos.",
+    icon: "research",
+    capabilities: ["Agentes con IA", "Chatbots", "RAG sobre documentos", "Voz y transcripción"],
   },
   {
     slug: "automatizacion",
-    title: "Automatización",
-    description: "Procesos inteligentes que optimizan operaciones y ahorran tiempo.",
+    title: "Automatización e integraciones",
+    description: "Conectamos tus herramientas y eliminamos el trabajo repetitivo.",
     icon: "automation",
-    capabilities: ["Agentes con IA", "Workflows n8n", "Bots de WhatsApp", "Reportería"],
+    capabilities: ["Bots de WhatsApp", "Workflows n8n", "Webhooks y APIs", "Reportería"],
   },
   {
-    slug: "consultoria-tecnologica",
-    title: "Consultoría Tecnológica",
-    description: "Estrategia y arquitectura para transformar tu visión en productos exitosos.",
-    icon: "cloud",
+    slug: "arquitectura-y-backend",
+    title: "Arquitectura y backend",
+    description: "APIs, microservicios y bases de datos diseñadas para crecer sin rehacer todo.",
+    icon: "engineering",
+    capabilities: ["APIs REST", "Microservicios", "Bases de datos", "Cloud y DevOps"],
+  },
+  {
+    slug: "videojuegos-y-3d",
+    title: "Videojuegos y 3D",
+    description: "Experiencias interactivas, juegos y entornos 3D para web y escritorio.",
+    icon: "technology",
+    capabilities: ["Juegos web", "Entornos 3D", "Gamificación", "Experiencias interactivas"],
+  },
+  {
+    slug: "consultoria",
+    title: "Consultoría tecnológica",
+    description: "Te ayudamos a decidir qué construir, con qué y en qué orden.",
+    icon: "strategy",
     capabilities: ["Auditoría técnica", "Arquitectura", "Roadmap", "Acompañamiento"],
-  },
-  {
-    slug: "productos-propios",
-    title: "Productos Propios",
-    description: "SaaS y herramientas que resuelven problemas específicos de industrias.",
-    icon: "rocket",
-    capabilities: ["Gestek Event OS", "Marca blanca", "Licenciamiento", "Soporte"],
   },
 ];
